@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>XXX配药系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* -------- 打印纸尺寸 75 mm × 50 mm -------- */
+      @page {
+        size: 75mm 50mm;
+        margin: 0;
+      }
+
+      /* 打印时仅保留标签区域，其余全部隐藏 */
+      @media print {
+        body * {
+          display: none !important;
+        }
+        #printArea,
+        #printArea * {
+          display: block !important;
+        }
+        #printArea {
+          /* 不限定高度，超出 50 mm 时自动换页 */
+          width: 75mm;
+          margin: 0;
+        }
+        #labelTable tr {
+          page-break-inside: avoid;
+        }
+      }
+
+      /* 标签表格样式 */
+      #labelTable {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-family: "Noto Sans", sans-serif;
+      }
+      #labelTable td {
+        border: 1px solid #000;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14pt;
+      }
+    </style>
+  </head>
+  <body class="p-6 bg-gray-100 text-gray-900">
+    <h1 class="text-2xl font-bold mb-4">XXX配药系统</h1>
+
+    <div id="medicineList" class="grid grid-cols-1 gap-2 mb-6"></div>
+
+    <div class="flex gap-4 mb-8">
+      <button
+        id="confirmBtn"
+        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded shadow"
+      >
+        确认
+      </button>
+      <button
+        id="printBtn"
+        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded shadow"
+      >
+        打印标签
+      </button>
+    </div>
+
+    <div id="printArea" class="hidden bg-white p-2">
+      <table id="labelTable"></table>
+    </div>
+
+    <script src="static/js/main.js"></script>
+  </body>
+</html>
